@@ -20,14 +20,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-
-      - name: Download MojoLauncher source
+          
+            - name: Download MojoLauncher source
         uses: actions/checkout@v4
+        
         with:
           repository: MojoLauncher/MojoLauncher
           ref: v3_openjdk
           path: upstream
-
+          submodules: recursive
+          
       - name: Build Android APK
         working-directory: upstream
         run: |
